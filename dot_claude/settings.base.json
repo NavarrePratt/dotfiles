@@ -31,12 +31,13 @@
     "cc-plugin-you-should-know@builtin": true
   },
   "skillOverrides": {
-    "amps-bites": "off",
-    "cc-scout": "off",
-    "diataxis-documentation": "off",
-    "grug-review": "off",
-    "repo-explore": "off",
-    "thermo-nuclear-code-quality-review": "off"
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off"
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
