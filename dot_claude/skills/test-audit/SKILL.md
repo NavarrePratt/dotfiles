@@ -18,7 +18,7 @@ A test must justify its maintenance cost. It must protect current observable beh
 
 ## Read the Repository Contract
 
-Before you judge any test, read the root and scoped `AGENTS.md` or `CLAUDE.md` files and any path-scoped test rules. Repository guidance defines the test layers, contracts, and fixture policy. When it is stricter or more specific than this file, follow the repository.
+Before you judge any test, read the root and scoped `AGENTS.md` files and any path-scoped test rules. Repository guidance defines the test layers, contracts, and fixture policy. When it is stricter or more specific than this file, follow the repository.
 
 Find the validation commands in the task runner (`mise`, `make`, `just`, package scripts) and in CI configuration. Note how CI routes tests, such as path filters and build tags.
 

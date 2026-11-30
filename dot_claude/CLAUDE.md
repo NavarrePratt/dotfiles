@@ -53,7 +53,7 @@ When creating or updating a local file specifically for user review, offer to op
 
 - Documentation records what code cannot show: intent, contracts, constraints, and hazards. Leave descriptions of what functions, parameters, and defaults do to the code, its docstrings, and its tests.
 - Link to the file, configuration, or document that owns a fact instead of restating it. Copy a value such as a count, version, or default only when it is a stable contract.
-- When code changes, fix the statements it makes false. Add documentation only for new knowledge of the kinds above, in the one place that owns it. This applies to agent instruction files such as `AGENTS.md`, `CLAUDE.md`, and skills.
+- When code changes, fix the statements it makes false. Add documentation only for new knowledge of the kinds above, in the one place that owns it. This applies to agent instruction files such as `AGENTS.md`, and to skills.
 
 # Dependency Selection
 
