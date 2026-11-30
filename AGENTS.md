@@ -75,8 +75,8 @@ those directories.
 
 ## This file vs the global instruction files
 
-This file is repo-scoped: it loads only when an agent works inside this repo
-(`CLAUDE.md` at the root is a symlink to it, so Claude Code and Codex both read it).
+This file is repo-scoped: it loads only when an agent works inside this repo.
+Claude Code and Codex both read it directly.
 Do not confuse it with the global agent instructions this repo also manages:
 
 - `dot_claude/CLAUDE.md` → `~/.claude/CLAUDE.md` — loaded in every Claude session everywhere
