@@ -1,4 +1,4 @@
 interface:
   display_name: "Interactive Change Lesson"
   short_description: "Run a mastery lesson for substantial code changes."
-  default_prompt: "Use $understand to design an interactive mastery lesson for this PR and verify that I can explain it."
+  default_prompt: "Use $understand-change to design an interactive mastery lesson for this PR and verify that I can explain it."

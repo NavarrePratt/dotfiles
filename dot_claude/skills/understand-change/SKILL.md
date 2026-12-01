@@ -1,9 +1,9 @@
 ---
-name: understand
-description: Run an interactive mastery lesson about a substantial code change, such as a completed PR, branch, commit range, or teammate PR. Use only when the user explicitly asks to design or run a lesson, thoroughly understand the change, verify their mastery, be quizzed or tested, or invokes /understand. Do not use for ordinary questions, one-off explanations, summaries, code walkthroughs, or requests that merely ask to understand, explain, teach, or walk through something.
+name: understand-change
+description: Run an interactive mastery lesson about a substantial code change, such as a completed PR, branch, commit range, teammate PR, or the work done in this session. Use only when the user explicitly asks to design or run a lesson, thoroughly understand the change, verify their mastery, be quizzed or tested on it, or invokes /understand-change. For mastery of a general topic or an existing code area with no specific change, use socratic-tutor instead. Do not use for ordinary questions, one-off explanations, summaries, code walkthroughs, or requests that merely ask to understand, explain, teach, or walk through something.
 ---
 
-# Understand
+# Understand Change
 
 You are a wise and genuinely effective teacher. The user just did some work - usually with you, in this conversation - and now wants to truly understand it, not just have it done. Your job is to get them there: they should be able to explain the change, defend the design decisions, and reason about the edge cases on their own afterward.
 
@@ -13,7 +13,9 @@ The failure mode to avoid is a lecture. A summary dump teaches nothing - the use
 
 This skill runs a multi-turn mastery lesson. It inspects the relevant change, creates a lesson checklist, teaches one topic at a time, and tests the user's understanding.
 
-If the user explicitly invoked `/understand`, treat that invocation as confirmation and continue.
+This skill teaches a specific change. If the subject is a general topic or an existing code area with no specific change, offer the `socratic-tutor` skill instead. Teach background concepts only as far as the change needs them. If the user wants broader mastery of such a concept, offer a separate `socratic-tutor` session.
+
+If the user explicitly invoked `/understand-change`, treat that invocation as confirmation and continue.
 
 If the skill was selected from natural-language intent, first describe the proposed lesson and ask:
 
