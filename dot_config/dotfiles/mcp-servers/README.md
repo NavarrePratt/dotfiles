@@ -1,9 +1,6 @@
 # Centralized MCP Servers
 
-Local MCP server management via docker-compose for servers that need
-persistent local containers. Slack runs in two local transports: SSE for
-Claude and streamable HTTP for Codex and OpenCode. Grafana/observability is
-served by a remote MCP server.
+Slack uses local Docker Compose services for Claude and OpenCode.
 
 ## Quick Start
 
@@ -20,25 +17,23 @@ docker compose up -d                          # Start
 docker compose down                           # Stop
 docker compose ps                             # Check status
 docker compose logs -f slack-mcp              # Tail logs
-docker compose logs -f slack-mcp-http         # Tail Codex HTTP logs
+docker compose logs -f slack-mcp-http         # Tail OpenCode HTTP logs
 docker compose pull && docker compose up -d   # Update images
 ```
 
 ## Token Rotation
 
-1. Edit `.env` with new token values
-2. `docker compose restart slack-mcp slack-mcp-http`
-3. For `SLACK_MCP_API_KEY` changes: also update the bearer token in Claude MCP
-   config (`claude mcp remove --scope user slack` then re-add with new header).
-   Codex and OpenCode read the same value from `SLACK_MCP_API_KEY`, so restart
-   the shell that launches either client after rotation.
+1. Update the token values in `.env`.
+2. Run `docker compose up -d --force-recreate slack-mcp slack-mcp-http` to load the new values.
+3. If `SLACK_MCP_API_KEY` changed, remove the Claude MCP entry with `claude mcp remove --scope user slack`.
+   Re-add the entry with the new bearer token. Update `SLACK_MCP_API_KEY` in the shell that launches OpenCode.
 
 ## Troubleshooting
 
 | Symptom | Check |
 |---------|-------|
 | Connection refused | `docker compose ps` - verify the relevant container is running and port is bound |
-| Auth errors (401) | Verify `SLACK_MCP_API_KEY` in `.env` matches the Claude MCP `Authorization` header and the Codex/OpenCode shell environment |
+| Auth errors (401) | Verify that `SLACK_MCP_API_KEY` in `.env` matches the Claude MCP `Authorization` header and the OpenCode shell environment. |
 | Blank responses | `docker compose logs -f slack-mcp` - look for upstream API errors |
 | Cache stale | Remove contents of `data/slack/`, then `docker compose restart slack-mcp slack-mcp-http` |
 
@@ -54,5 +49,5 @@ docker compose down
 ## Architecture
 
 - **Slack for Claude**: local SSE on `127.0.0.1:3001/sse`, bearer token auth via `SLACK_MCP_API_KEY`, bound to loopback only
-- **Slack for Codex and OpenCode**: local streamable HTTP on `127.0.0.1:3003/mcp`, bearer token auth via `SLACK_MCP_API_KEY`, bound to loopback only
+- **Slack for OpenCode**: local streamable HTTP on `127.0.0.1:3003/mcp`, bearer token auth via `SLACK_MCP_API_KEY`, bound to loopback only
 - **Grafana/Observability**: remote MCP server (no local container, requires VPN)

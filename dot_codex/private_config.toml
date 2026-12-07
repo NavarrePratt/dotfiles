@@ -64,10 +64,6 @@ trust_level = "trusted"
 [projects."/Users/npratt/git/harbor-datasets"]
 trust_level = "trusted"
 
-[mcp_servers.slack]
-url = "http://127.0.0.1:3003/mcp"
-bearer_token_env_var = "SLACK_MCP_API_KEY"
-
 [mcp_servers.cross-agent]
 command = "uvx"
 args = ["--from", "git+https://github.com/NavarrePratt/cross-agent-mcp[claude]", "cross-agent-mcp"]
