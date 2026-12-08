@@ -33,12 +33,7 @@ This file contains concise persistent global guidance. Task-specific procedures 
 
 ## Local Review Artifacts
 
-When creating or updating a local file specifically for user review, offer to open it in Herdr Reviewr using the `herdr-review` skill.
-
-- Use this for issue drafts, PR bodies, ExecPlans, handoff notes, review findings, and generated instructions.
-- Show the exact artifact path. Use its actual checkout when opening Reviewr, even if the agent session started elsewhere.
-- Outside Herdr, provide the path for manual review.
-- Opening Reviewr is for review convenience. It does not replace explicit approval for a GitHub write, remote push, message, deletion, or other gated action.
+When you create or update a local file for review, link to its exact path in the chat. Use Herdr Reviewr only when the user explicitly requests it.
 
 # Code And Tests
 
