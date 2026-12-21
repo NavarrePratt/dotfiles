@@ -6,28 +6,18 @@
 
 set -euo pipefail
 
-MARKETPLACE_NAME="cw-claude-code-plugins"
-MARKETPLACE_SOURCE="coreweave/agent-plugins"
+MARKETPLACE_NAME="coreweave-agent-plugins-internal"
+MARKETPLACE_SOURCE="coreweave/agent-plugins-internal"
 PLUGIN_ID="kynes-guide@${MARKETPLACE_NAME}"
 
-if ! codex plugin marketplace list --json | python3 -c '
-import json
-import sys
-
-name = sys.argv[1]
-data = json.load(sys.stdin)
-sys.exit(0 if any(item.get("name") == name for item in data.get("marketplaces", [])) else 1)
-' "${MARKETPLACE_NAME}"; then
+# On first apply, chezmoi writes the config before Codex has a checkout.
+# Codex cannot list marketplaces until the local manifest exists.
+if ! codex plugin marketplace list --json 2>/dev/null |
+  jq -e --arg name "$MARKETPLACE_NAME" 'any(.marketplaces[]; .name == $name)' >/dev/null; then
   codex plugin marketplace add "${MARKETPLACE_SOURCE}" --ref main
 fi
 
-if ! codex plugin list --marketplace "${MARKETPLACE_NAME}" --json | python3 -c '
-import json
-import sys
-
-plugin_id = sys.argv[1]
-data = json.load(sys.stdin)
-sys.exit(0 if any(item.get("pluginId") == plugin_id for item in data.get("installed", [])) else 1)
-' "${PLUGIN_ID}"; then
+if ! codex plugin list --marketplace "${MARKETPLACE_NAME}" --json |
+  jq -e --arg id "$PLUGIN_ID" 'any(.installed[]; .pluginId == $id)' >/dev/null; then
   codex plugin add "${PLUGIN_ID}"
 fi

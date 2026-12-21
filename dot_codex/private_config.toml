@@ -89,7 +89,7 @@ enabled = false
 [plugins."sites@openai-bundled"]
 enabled = true
 
-[plugins."kynes-guide@cw-claude-code-plugins"]
+[plugins."kynes-guide@coreweave-agent-plugins-internal"]
 enabled = true
 
 [features]
@@ -103,9 +103,9 @@ default_mode_request_user_input = true
 [tui.model_availability_nux]
 "gpt-5.6-sol" = 4
 
-[marketplaces.cw-claude-code-plugins]
+[marketplaces.coreweave-agent-plugins-internal]
 source_type = "git"
-source = "https://github.com/coreweave/agent-plugins.git"
+source = "https://github.com/coreweave/agent-plugins-internal.git"
 ref = "main"
 
 [agents]

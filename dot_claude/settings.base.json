@@ -49,7 +49,7 @@
     "cw-claude-code-plugins": {
       "source": {
         "source": "github",
-        "repo": "coreweave/agent-plugins"
+        "repo": "coreweave/agent-plugins-internal"
       }
     }
   },
