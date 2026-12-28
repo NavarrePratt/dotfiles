@@ -65,8 +65,7 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [mcp_servers.cross-agent]
-command = "uvx"
-args = ["--from", "git+https://github.com/NavarrePratt/cross-agent-mcp[claude]", "cross-agent-mcp"]
+command = "/Users/npratt/.local/bin/cross-agent-mcp"
 tool_timeout_sec = 1200.0
 env_vars = ["WANDB_API_KEY", "WANDB_INFERENCE_PROJECT"]
 

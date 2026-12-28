@@ -20,6 +20,11 @@ AGENT_NAME="cross-agent-readonly"
 CODEX_MODEL="gpt-6.1-sol"
 CODEX_REASONING_EFFORT="high"
 
+SERVER_BIN="$HOME/.local/bin/cross-agent-mcp"
+if [[ ! -x "$SERVER_BIN" ]]; then
+    uv tool install "$INSTALL_URL"
+fi
+
 reconcile_entry() {
     python3 -c "
 import json, os
@@ -28,6 +33,10 @@ with open(path) as f:
     d = json.load(f)
 entry = d['mcpServers']['${SERVER_NAME}']
 changed = False
+if entry.get('command') != '${SERVER_BIN}' or entry.get('args'):
+    entry['command'] = '${SERVER_BIN}'
+    entry['args'] = []
+    changed = True
 if entry.get('timeout') != ${TIMEOUT_MS}:
     entry['timeout'] = ${TIMEOUT_MS}
     changed = True
@@ -68,7 +77,7 @@ fi
 
 # Not present - add it.
 claude mcp add -s user "${SERVER_NAME}" -e "${AGENT_ENV_KEY}=${AGENT_NAME}" -- \
-    uvx --from "${INSTALL_URL}" cross-agent-mcp
+    "$SERVER_BIN"
 
 # Ensure the timeout and environment are canonical on the newly created entry.
 reconcile_entry

@@ -75,7 +75,7 @@
     },
     "cross-agent": {
       "type": "local",
-      "command": ["uvx", "--from", "git+https://github.com/NavarrePratt/cross-agent-mcp[claude]", "cross-agent-mcp"],
+      "command": ["/Users/npratt/.local/bin/cross-agent-mcp"],
       "enabled": true,
       "timeout": 1200000,
       "environment": {
