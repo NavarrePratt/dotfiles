@@ -108,5 +108,8 @@ source_type = "git"
 source = "https://github.com/coreweave/agent-plugins-internal.git"
 ref = "main"
 
+[desktop]
+worktree-auto-cleanup-enabled = false
+
 [agents]
 max_concurrent_threads_per_session = 50
